@@ -148,9 +148,13 @@ If you use a regular OpenSSH key instead, the built-in `scp` works the same way,
 
 ## What the Report Looks Like
 
-This is the report from a Raspberry Pi node running the standard ASL3 image, before it was updated. Within ten minutes, every [FIX ] item was cleared.
+This is version 2.4 on a Raspberry Pi node running Debian 13, with updates waiting. Because there's something the update script can handle, the report ends by describing it and asking whether to run it. This node already had a copy of the update script, so the check skipped the download question and asked only `Run it now? [y/N]`.
 
-![Terminal output of the AllStarLink node security check on a Raspberry Pi node. It flags two items to fix: 19 updates waiting, including 13 security updates, and PHP 8.4.26, one release short of the PHP2Shell fix in 8.4.27. It also warns that automatic security updates are off and that several services are running old code, and gives the exact command to fix each item. The summary reads 7 OK, 2 worth a look, 2 to fix.](docs/sample-report.png)
+![Terminal output of asl-node-check version 2.4 on a Raspberry Pi node running Debian 13. It warns that 8 updates are waiting (none marked as security updates) and that 3 updates are held back by apt, with what to do for each. PHP 8.4.28 includes the PHP2Shell fix, a firewall is active, the Cockpit web console is running, and SSH accepts only keys. The summary reads 11 OK, 2 worth a look, 0 to fix. Below it, the report describes the optional update script and asks: Run it now? [y/N].](docs/sample-report.png)
+
+And this is what a clean result looks like, from a public hub node running Debian 12. Its one [WARN] is expected: a public hub's dashboard is meant to be reachable from the internet, and the "What to do" line says so.
+
+![Terminal output of asl-node-check version 2.4 on a public hub node running Debian 12. All software is up to date, automatic security updates are on, PHP 8.2.36 includes the PHP2Shell fix, the ufw firewall and fail2ban are running, and SSH accepts only keys. One warning: the firewall lets anyone on the internet reach the web dashboard, which the report says is normal for a public hub. The summary reads 13 OK, 1 worth a look, 0 to fix, with nothing urgent.](docs/sample-report-clean.png)
 
 ## Reading the Results
 
