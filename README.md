@@ -1,6 +1,6 @@
 # asl-node-check
 
-[![changes your node: no](https://img.shields.io/badge/changes_your_node-no-brightgreen)](#what-it-doesnt-do) ![runs on: ASL3](https://img.shields.io/badge/runs_on-ASL3-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![changes your node: no](https://img.shields.io/badge/changes_your_node-no-brightgreen)](#what-it-doesnt-do) ![runs on: ASL3](https://img.shields.io/badge/runs_on-ASL3-blue) ![tested on: Debian 12 / 13](https://img.shields.io/badge/tested_on-Debian_12_%2F_13-A81D33) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Version 2.4, November 13, 2026 (update script: version 0.6)
 
