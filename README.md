@@ -1,5 +1,7 @@
 # asl-node-check
 
+[![changes your node: no](https://img.shields.io/badge/changes_your_node-no-brightgreen)](#what-it-doesnt-do) ![runs on: ASL3](https://img.shields.io/badge/runs_on-ASL3-blue) [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Version 2.4, November 13, 2026 (update script: version 0.6)
 
 **For AllStarLink 3 (ASL3) nodes only.** It does not work on HamVoIP or ASL2 nodes. It checks which system it's on and stops, with an explanation, if the node isn't running ASL3. If your node runs HamVoIP or ASL2, its operating system no longer gets regular security updates, and moving to ASL3 is the fix.
