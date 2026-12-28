@@ -3,7 +3,7 @@
 #
 # FOR ASL3 NODES ONLY. Not for HamVoIP or ASL2 nodes: it checks for ASL3 and
 # stops on anything else.
-# Version 2.4 (November 13, 2026)
+# Version 2.5 (December 28, 2026)
 # https://github.com/EtherHamRadio/asl-node-check
 # MIT License. Copyright (c) 2026 Tom Salzer, KJ7T
 #
@@ -31,7 +31,7 @@
 
 # Named SCRIPT_VERSION, not VERSION: /etc/os-release (read in section 1) sets
 # its own VERSION variable, which would overwrite ours.
-SCRIPT_VERSION="2.4"
+SCRIPT_VERSION="2.5"
 REPO_BASE="https://raw.githubusercontent.com/EtherHamRadio/asl-node-check"
 REPO_RAW="$REPO_BASE/main"
 # The update script comes from this release's own tag (2.0, 2.1, ...), so it
@@ -226,13 +226,20 @@ fi
 
 # ---------- 2. Updates ----------
 section "2. Updates"
+# LIST_IS_FRESH: 1 only if this run downloaded the complete update list. Without
+# that, "no updates waiting" proves nothing, so the report must not say all is well.
+LIST_IS_FRESH=0
 if [ "$REFRESH" -eq 1 ] && is_root; then
   echo "  Checking for new updates (this can take a minute)..."
-  if apt-get update -qq >/dev/null 2>&1; then
+  # By default, apt-get update reports success even when downloads fail and it falls
+  # back to old lists. Error-Mode=any makes it report any failed download.
+  if apt-get update -qq -o APT::Update::Error-Mode=any >/dev/null 2>&1; then
+    LIST_IS_FRESH=1
     ok "Downloaded the latest list of available updates."
   else
-    warn "Couldn't download the latest update list." \
-         "Check the node's internet connection, then run:" '$ sudo apt update'
+    warn "Couldn't download all of the latest update list, so this check may miss some updates." \
+         "Check the node's internet connection, then run this command and read any error it shows:" '$ sudo apt update' \
+         "When it finishes without errors, run this check again."
   fi
 else
   LISTS_AGE_DAYS=$(( ( $(date +%s) - $(stat -c %Y /var/lib/apt/lists 2>/dev/null || echo 0) ) / 86400 ))
@@ -247,8 +254,10 @@ HELD=$(held_back_pkgs)
 N_HELD=0; [ -n "$HELD" ] && N_HELD=$(wc -w <<< "$HELD")
 INSTALLABLE=$(( UPGRADABLE - N_HELD )); [ "$INSTALLABLE" -lt 0 ] && INSTALLABLE=0
 if [ "$UPGRADABLE" -eq 0 ]; then
-  if [ "$REFRESH" -eq 1 ] && is_root; then
+  if [ "$LIST_IS_FRESH" -eq 1 ]; then
     ok "All installed software is up to date."
+  elif [ "$REFRESH" -eq 1 ] && is_root; then
+    info "No updates are waiting on the lists this node has, but they may be out of date. This isn't an all-clear."
   else
     info "No updates were waiting as of that list. Run:  sudo apt update   to check for newer ones."
   fi
